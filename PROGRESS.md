@@ -6,3 +6,15 @@
 
 \- Next: build out Express routes and middleware for the Pharmacy model
 
+
+
+\## Day 2 – Dec 1
+
+\- Added JSON + logging middleware to server.js
+
+\- Added two test GET routes (/ and /api/test)
+
+\- Verified all routes respond correctly and log properly
+
+\- Next: plan API routes for Pharmacy (GET, POST, PUT, DELETE)
+
