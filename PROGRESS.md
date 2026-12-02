@@ -18,3 +18,7 @@
 
 \- Next: plan API routes for Pharmacy (GET, POST, PUT, DELETE)
 
+## Day 3 - Dec 2, 2026
+- Planned and stubbed out all 5 Pharmacy CRUD routes (GET all, GET by id, POST, PUT, DELETE) with Express Router + controller pattern
+- Tested all 5 routes in Postman — all returning correct status codes and stub JSON responses
+- Next: Day 4 — connect Express app to MongoDB Atlas

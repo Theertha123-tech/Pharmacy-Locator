@@ -1,4 +1,5 @@
 const express = require('express');
+const pharmacyRoutes = require('./routes/pharmacyRoutes');
 const app = express();
 app.use(express.json());
 
@@ -18,6 +19,7 @@ app.get('/', (req, res) => {
 app.get('/api/test', (req, res) => {
   res.json({ message: 'This is a test route', timestamp: new Date() });
 });
+app.use('/api/pharmacies', pharmacyRoutes);
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
