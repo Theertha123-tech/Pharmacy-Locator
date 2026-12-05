@@ -1,0 +1,13 @@
+{
+  "name": "City Pharmacy",
+  "address": "123 Main St",
+  "location": {
+    "type": "Point",
+    "coordinates": [76.9558, 8.5241]
+  },
+  "hours": "9am-9pm",
+  "contact": {
+    "phone": "1234567890",
+    "email": "test@test.com"
+  }
+}
