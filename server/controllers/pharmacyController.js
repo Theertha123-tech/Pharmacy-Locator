@@ -28,10 +28,29 @@ exports.createPharmacy = async (req, res) => {
     res.status(400).json({ error: err.message });
   }
 };
-exports.updatePharmacy = (req, res) => {
-  res.status(200).json({ success: true, message: `PUT update pharmacy ${req.params.id} - stub` });
+exports.updatePharmacy = async (req, res) => {
+  try {
+    const updatedPharmacy = await Pharmacy.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
+    if (!updatedPharmacy) {
+      return res.status(404).json({ error: 'Pharmacy not found' });
+    }
+    res.status(200).json(updatedPharmacy);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
 };
-
-exports.deletePharmacy = (req, res) => {
-  res.status(200).json({ success: true, message: `DELETE pharmacy ${req.params.id} - stub` });
+exports.deletePharmacy = async (req, res) => {
+  try {
+    const deletedPharmacy = await Pharmacy.findByIdAndDelete(req.params.id);
+    if (!deletedPharmacy) {
+      return res.status(404).json({ error: 'Pharmacy not found' });
+    }
+    res.status(200).json({ message: 'Pharmacy deleted successfully', deletedPharmacy });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 };
