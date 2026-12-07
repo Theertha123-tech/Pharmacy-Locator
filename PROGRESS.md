@@ -48,3 +48,87 @@ Date: 2026-12-05
 
 Next: Day 5 — Mongoose schemas and models (create Pharmacy schema)
 
+\## Day 5 — Pharmacy Schema
+
+Date: 2026-12-05
+
+
+
+\- Created models/Pharmacy.js with Mongoose schema
+
+\- Fields: name, address, location (GeoJSON Point), hours, contact (phone, email)
+
+\- Added 2dsphere index for future geospatial queries
+
+
+
+Next: Day 6 — CRUD operations (Create and Read)
+
+\## Day 6 — CRUD: Create and Read
+
+Date: 2026-12-05
+
+
+
+\- Implemented createPharmacy, getAllPharmacies, getPharmacyById in pharmacyController.js
+
+\- Tested all three via curl with a JSON file (body.json) due to PowerShell quoting issues
+
+\- Confirmed data persists correctly in MongoDB Atlas
+
+
+
+Next: Day 7 — CRUD operations (Update and Delete)
+
+
+
+
+
+\## Day 7 — Complete and Test All CRUD Routes
+
+Date: 2026-12-05
+
+
+
+\- Implemented updatePharmacy and deletePharmacy in pharmacyController.js
+
+\- Tested all 5 CRUD operations via curl: Create, Read (all), Read (by ID), Update, Delete
+
+\- Fixed a stale Node process issue that was serving old stub code after edits
+
+\- Used JSON files (body.json, update.json) with curl.exe to work around PowerShell quoting issues
+
+
+
+Next: Day 8 — MongoDB geospatial data and 2dsphere indexes
+
+
+
+\## Day 8 — Geospatial data + 2dsphere index
+
+\- Updated Pharmacy schema: `location` field now stores GeoJSON
+
+&#x20; (`{ type: "Point", coordinates: \[lng, lat] }`) instead of plain lat/lng.
+
+\- Added `2dsphere` index on `location` for geospatial queries.
+
+\- Updated `createPharmacy` controller to accept `lat`/`lng` in the request
+
+&#x20; body and convert them into GeoJSON before saving.
+
+\- Updated `updatePharmacy` controller to handle `lat`/`lng` updates the
+
+&#x20; same way.
+
+\- Verified in Postman: POST to `/api/pharmacies` returns 201 with
+
+&#x20; `location.coordinates` correctly stored as `\[lng, lat]`.
+
+\- Verified index via Atlas Data Explorer → pharmacies collection →
+
+&#x20; Indexes tab → confirmed `location\_2dsphere` index exists alongside
+
+&#x20; default `\_id` index.
+
+\- Next: Day 9 — build `$near` nearby-pharmacy endpoint.
+
