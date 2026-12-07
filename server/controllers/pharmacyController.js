@@ -18,27 +18,40 @@ exports.getPharmacyById = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
+
 exports.createPharmacy = async (req, res) => {
   try {
-    const { name, address, location, hours, contact } = req.body;
-    const pharmacy = new Pharmacy({ name, address, location, hours, contact });
-    const savedPharmacy = await pharmacy.save();
-    res.status(201).json(savedPharmacy);
+    const { name, address, lat, lng, hours, contact } = req.body;
+
+    const pharmacy = new Pharmacy({
+      name,
+      address,
+      location: {
+        type: 'Point',
+        coordinates: [lng, lat], // longitude first, then latitude
+      },
+      hours,
+      contact,
+    });
+
+    await pharmacy.save();
+    res.status(201).json(pharmacy);
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
 };
 exports.updatePharmacy = async (req, res) => {
   try {
-    const updatedPharmacy = await Pharmacy.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true, runValidators: true }
-    );
-    if (!updatedPharmacy) {
-      return res.status(404).json({ error: 'Pharmacy not found' });
+    const { lat, lng, ...rest } = req.body;
+    const updateData = { ...rest };
+
+    if (lat !== undefined && lng !== undefined) {
+      updateData.location = { type: 'Point', coordinates: [lng, lat] };
     }
-    res.status(200).json(updatedPharmacy);
+
+    const pharmacy = await Pharmacy.findByIdAndUpdate(req.params.id, updateData, { new: true });
+    if (!pharmacy) return res.status(404).json({ error: 'Pharmacy not found' });
+    res.json(pharmacy);
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
