@@ -3,6 +3,7 @@ const router = express.Router();
 const pharmacyController = require('../controllers/pharmacyController');
 
 router.get('/', pharmacyController.getAllPharmacies);
+router.get('/nearby', pharmacyController.getNearbyPharmacies); // must come BEFORE '/:id'
 router.get('/:id', pharmacyController.getPharmacyById);
 router.post('/', pharmacyController.createPharmacy);
 router.put('/:id', pharmacyController.updatePharmacy);

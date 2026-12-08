@@ -8,6 +8,9 @@
 
 
 
+
+
+
 \## Day 2 – Dec 1
 
 \- Added JSON + logging middleware to server.js
@@ -18,6 +21,13 @@
 
 \- Next: plan API routes for Pharmacy (GET, POST, PUT, DELETE)
 
+
+
+
+
+
+
+
 ## Day 3 - Dec 2, 2026
 
 * Planned and stubbed out all 5 Pharmacy CRUD routes (GET all, GET by id, POST, PUT, DELETE) with Express Router + controller pattern
@@ -26,11 +36,11 @@
 
 
 
+
+
 \## Day 4 — MongoDB Atlas Setup
 
 Date: 2026-12-05
-
-
 
 \- Created MongoDB Atlas account, organization, and project
 
@@ -48,6 +58,12 @@ Date: 2026-12-05
 
 Next: Day 5 — Mongoose schemas and models (create Pharmacy schema)
 
+
+
+
+
+
+
 \## Day 5 — Pharmacy Schema
 
 Date: 2026-12-05
@@ -64,6 +80,16 @@ Date: 2026-12-05
 
 Next: Day 6 — CRUD operations (Create and Read)
 
+
+
+
+
+
+
+
+
+
+
 \## Day 6 — CRUD: Create and Read
 
 Date: 2026-12-05
@@ -79,6 +105,13 @@ Date: 2026-12-05
 
 
 Next: Day 7 — CRUD operations (Update and Delete)
+
+
+
+
+
+
+
 
 
 
@@ -101,6 +134,14 @@ Date: 2026-12-05
 
 
 Next: Day 8 — MongoDB geospatial data and 2dsphere indexes
+
+
+
+
+
+
+
+
 
 
 
@@ -131,4 +172,34 @@ Next: Day 8 — MongoDB geospatial data and 2dsphere indexes
 &#x20; default `\_id` index.
 
 \- Next: Day 9 — build `$near` nearby-pharmacy endpoint.
+
+
+
+
+
+
+
+
+
+
+## Day 9 — Geospatial Queries using $near
+
+**Study:** Learned how MongoDB geospatial queries work using `$near` and `$geometry`, 
+including how `$maxDistance` filters results by distance (in meters) from a given point.
+
+**Build:**
+- Added `getNearbyPharmacies` controller function in `pharmacyController.js` using 
+  `Pharmacy.find()` with `$near`, `$geometry`, and `$maxDistance`.
+- Added `GET /api/pharmacies/nearby` route in `pharmacyRoutes.js`, placed **before** 
+  the `/:id` route to avoid route-matching conflicts.
+- Endpoint accepts `lat`, `lng`, and optional `maxDistance` (defaults to 5000m) as 
+  query parameters.
+- Added validation: returns 400 if `lat`/`lng` are missing.
+- Added error handling: returns 500 with error message on server/query failure.
+
+**Status:** Endpoint built and wired up. Not yet tested with real data.
+
+**Next:** Day 10 — add sample pharmacy documents and test the nearby-pharmacy 
+endpoint with real coordinates to confirm `$near` returns correctly sorted, 
+distance-filtered results.
 

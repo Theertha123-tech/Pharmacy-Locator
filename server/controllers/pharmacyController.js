@@ -67,3 +67,30 @@ exports.deletePharmacy = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
+const Pharmacy = require('../models/Pharmacy');
+
+exports.getNearbyPharmacies = async (req, res) => {
+  try {
+    const { lat, lng, maxDistance } = req.query;
+
+    if (!lat || !lng) {
+      return res.status(400).json({ message: 'lat and lng query params are required' });
+    }
+
+    const pharmacies = await Pharmacy.find({
+      location: {
+        $near: {
+          $geometry: {
+            type: 'Point',
+            coordinates: [parseFloat(lng), parseFloat(lat)]
+          },
+          $maxDistance: maxDistance ? parseInt(maxDistance) : 5000
+        }
+      }
+    });
+
+    res.status(200).json(pharmacies);
+  } catch (err) {
+    res.status(500).json({ message: 'Server error', error: err.message });
+  }
+};
