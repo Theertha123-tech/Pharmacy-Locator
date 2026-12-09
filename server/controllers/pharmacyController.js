@@ -67,7 +67,7 @@ exports.deletePharmacy = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
-const Pharmacy = require('../models/Pharmacy');
+
 
 exports.getNearbyPharmacies = async (req, res) => {
   try {

@@ -203,3 +203,25 @@ including how `$maxDistance` filters results by distance (in meters) from a give
 endpoint with real coordinates to confirm `$near` returns correctly sorted, 
 distance-filtered results.
 
+
+
+
+
+## Day 10 — Query Parameters and Coordinates (2026-12-09)
+
+### What I did
+- Tested the `/api/pharmacies/nearby` endpoint using real query parameters (`lat`, `lng`, `maxDistance`) instead of hardcoded values.
+- Verified the endpoint in Postman with coordinates near Trivandrum (lat=8.5241, lng=76.9366, maxDistance=5000).
+- Confirmed "City Pharmacy" (seeded on Day 12... actually Day 6/12 seed data) returns correctly within range — 200 OK.
+- Verified missing `lat`/`lng` returns a 400 error with a clear message.
+- Confirmed route ordering: `/nearby` is registered before `/:id` in pharmacyRoutes.js, so it doesn't get swallowed by the id route.
+
+### Issues fixed
+- Found and removed a duplicate `const Pharmacy = require(...)` in pharmacyController.js that would have thrown a SyntaxError on server start.
+
+### Still to verify
+- [ ] Confirm results are sorted by distance (closest first) — need to seed 2–3 pharmacies at varying distances to see this clearly.
+- [ ] Test a location far from any seeded pharmacy to confirm empty array (not an error) is returned.
+
+### Next (Day 11)
+- Centralized Express error handling (try/catch consolidation + error-handling middleware) so routes don't each repeat their own res.status(500) boilerplate.
