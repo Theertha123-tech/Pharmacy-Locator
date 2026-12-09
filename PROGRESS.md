@@ -225,3 +225,18 @@ distance-filtered results.
 
 ### Next (Day 11)
 - Centralized Express error handling (try/catch consolidation + error-handling middleware) so routes don't each repeat their own res.status(500) boilerplate.
+
+
+
+
+## Day 11 — Express Error Handling (try/catch and middleware) (2026-12-09)
+
+### What I did
+- Created `server/utils/AppError.js` — a custom error class that carries an HTTP status code.
+- Created `server/utils/catchAsync.js` — a wrapper that removes the need for try/catch in every controller by forwarding async errors to Express automatically.
+- Created `server/middleware/errorHandler.js` — a single centralized error-handling middleware (4-param signature) that formats all error responses consistently as `{ success: false, error: message }`.
+- Rewrote `pharmacyController.js`: every function now uses `catchAsync()` instead of try/catch, and all "not found" / validation errors now use `next(new AppError(message, statusCode))` instead of manually repeating `res.status(...).json(...)`.
+- Wired `errorHandler.js` into `server.js`: added a catch-all middleware for unknown routes (returns a clean 404 instead of Express's default HTML error page), and registered `errorHandler` as the final middleware after all routes.
+
+### Issues fixed
+- `catchAsync.js` and `AppError.js` were initially created loose inside `server/` instead of inside `server/utils/`, causing `Cannot find module '../utils/catchAsync'`. Fixed by creating the
