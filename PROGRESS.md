@@ -240,3 +240,15 @@ distance-filtered results.
 
 ### Issues fixed
 - `catchAsync.js` and `AppError.js` were initially created loose inside `server/` instead of inside `server/utils/`, causing `Cannot find module '../utils/catchAsync'`. Fixed by creating the
+
+
+
+
+
+## Day 12 — Seed Data
+- Learned: seed data strategies
+- Built: created `scripts/seedPharmacies.js`, seeded 12 sample pharmacies
+  (Thiruvananthapuram area) into MongoDB via Mongoose; verified via console
+  output (connected, cleared old data, inserted 12 docs, disconnected)
+
+**Next up:** Day 13 — API testing with Postman (test all pharmacy endpoints)
