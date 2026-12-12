@@ -260,3 +260,15 @@ distance-filtered results.
 - Built/Tested: GET all, GET by id, POST, PUT, DELETE, and nearby-pharmacy
   endpoints — all returning correct status codes and data; verified error
   handling for bad ids and missing fields
+
+
+
+## Day 14 — Review and Catch-up
+- Reviewed all Week 2 work: pharmacy CRUD routes, geospatial 2dsphere index,
+  $near nearby-search endpoint, centralized error handling, seed data
+- Re-ran full Postman test suite (CRUD + error cases) — all passing, no
+  issues found
+- No bugs to fix this session
+
+**Week 2 Milestone reached:** Backend can store pharmacies and return
+nearby pharmacies using sample coordinates
