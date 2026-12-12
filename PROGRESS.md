@@ -252,3 +252,11 @@ distance-filtered results.
   output (connected, cleared old data, inserted 12 docs, disconnected)
 
 **Next up:** Day 13 — API testing with Postman (test all pharmacy endpoints)
+
+
+
+## Day 13 — API Testing with Postman
+- Learned: API testing with Postman
+- Built/Tested: GET all, GET by id, POST, PUT, DELETE, and nearby-pharmacy
+  endpoints — all returning correct status codes and data; verified error
+  handling for bad ids and missing fields
