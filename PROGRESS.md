@@ -272,3 +272,11 @@ distance-filtered results.
 
 **Week 2 Milestone reached:** Backend can store pharmacies and return
 nearby pharmacies using sample coordinates
+
+
+
+## Day 15
+- Installed bcrypt, resolved install-scripts warning (approved + rebuilt)
+- Verified bcrypt hashing and comparison work correctly
+- Created User schema (name, email, password, timestamps)
+- Next: Day 16 - JWT basics, signup and login APIs
